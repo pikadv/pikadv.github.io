@@ -1,0 +1,59 @@
+name: Sync pinned repos
+
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-pinned:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site branch
+        uses: actions/checkout@v4
+
+      - name: Read pinned repos from the public GitHub profile
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+
+          req = urllib.request.Request(
+              "https://github.com/pikadv",
+              headers={"User-Agent": "Mozilla/5.0 (pinned-sync)"},
+          )
+          html = urllib.request.urlopen(req).read().decode("utf-8", "ignore")
+          match = re.search(r"Pinned(.*?)</ol>", html, re.S)
+          repos = []
+          if match:
+              for name in re.findall(r'href="/pikadv/([A-Za-z0-9_.-]+)"', match.group(1)):
+                  if name not in repos:
+                      repos.append(name)
+          if not repos:
+              print("No pinned repos parsed - leaving pinned.json unchanged.")
+              raise SystemExit(0)
+          os.makedirs("assets/data", exist_ok=True)
+          content = json.dumps({"pinned": repos}, indent=2) + "\n"
+          existing = None
+          if os.path.exists("assets/data/pinned.json"):
+              existing = open("assets/data/pinned.json").read()
+          if existing == content:
+              print("pinned.json already up to date:", repos)
+          else:
+              open("assets/data/pinned.json", "w").write(content)
+              print("pinned.json updated:", repos)
+          PY
+
+      - name: Commit and push if pinned.json changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/pinned.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Sync pinned repos from GitHub profile"
+            git push
+          fi
