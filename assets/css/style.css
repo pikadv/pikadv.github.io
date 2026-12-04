@@ -15,7 +15,8 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:var(--ff);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+body{font-family:var(--ff);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;overflow-x:clip}
+p,h1,h2,h3,h4,h5,summary,a{overflow-wrap:break-word}
 img{display:block;max-width:100%}
 a{color:var(--accent-dark);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -72,7 +73,7 @@ section:last-child{margin-bottom:6px}
 .service-item{display:flex;gap:15px;padding:20px;background:var(--surface-soft);border:1px solid var(--line);border-radius:14px}
 .service-icon-box{flex-shrink:0;width:52px;height:52px;display:grid;place-items:center;background:#fff;border-radius:12px;border:1px solid var(--line)}
 .service-item-text{font-size:13.5px;color:var(--muted);margin-top:4px}
-.has-scrollbar{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+.has-scrollbar{display:flex;gap:16px;overflow-x:auto;max-width:100%;padding-bottom:12px;scroll-snap-type:x mandatory}
 .has-scrollbar::-webkit-scrollbar{height:6px}
 .has-scrollbar::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
 .testimonials-item{min-width:250px;scroll-snap-align:start}
@@ -154,7 +155,9 @@ textarea.form-input{min-height:130px;resize:vertical}
 
 /* Responsive */
 @media (max-width:900px){
-  main{flex-direction:column;padding:16px 12px 36px}
+  main{flex-direction:column;align-items:stretch;padding:16px 12px 36px}
+  .main-content{width:100%;flex:none}
+  article{width:100%}
   .sidebar{width:100%;position:static}
   .sidebar-info_more{display:none}
   .sidebar.active .sidebar-info_more{display:block}
@@ -163,6 +166,7 @@ textarea.form-input{min-height:130px;resize:vertical}
   .project-list{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){
+  .testimonials-item{min-width:210px}
   .service-list,.skills-list,.blog-posts-list,.input-wrapper{grid-template-columns:1fr}
   .project-list{grid-template-columns:1fr}
   .navbar-list{justify-content:center}
