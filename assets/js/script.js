@@ -17,7 +17,8 @@ var portfolioPageStatus = document.querySelector("[data-project-page-status]");
 var portfolioFilterBtns = document.querySelectorAll("[data-portfolio-filter-btn]");
 
 var GITHUB_REPOS_URL = "https://api.github.com/users/pikadv/repos?sort=pushed&per_page=100&type=owner";
-var PINNED_REPO_NAMES = ["pikadv.github.io", "leaderboard-react", "jakeelwood-webproject", "simple-calculator", "basketball-scoreboard"];
+var PINNED_REPO_NAMES = [];
+var PINNED_DATA_URL = "assets/data/pinned.json";
 var portfolioState = { repos: [], currentPage: 0, pageSize: 6, activeFilter: "pinned" };
 
 function getVisibleRepos() {
@@ -108,13 +109,20 @@ function processRepos(data) {
 }
 
 
-var FALLBACK_REPOS = [
-  { name: "pikadv.github.io", full_name: "pikadv/pikadv.github.io", html_url: "https://github.com/pikadv/pikadv.github.io", homepage: "https://pikadv.app", description: null, language: "HTML", fork: false, archived: false, pushed_at: "2026-09-17T13:15:12Z" },
-  { name: "leaderboard-react", full_name: "pikadv/leaderboard-react", html_url: "https://github.com/pikadv/leaderboard-react", homepage: "", description: null, language: "JavaScript", fork: false, archived: false, pushed_at: "2024-10-11T00:00:00Z" },
-  { name: "jakeelwood-webproject", full_name: "pikadv/jakeelwood-webproject", html_url: "https://github.com/pikadv/jakeelwood-webproject", homepage: "", description: "Project of Keven Powell's course.", language: "HTML", fork: false, archived: false, pushed_at: "2023-09-25T10:42:53Z" },
-  { name: "simple-calculator", full_name: "pikadv/simple-calculator", html_url: "https://github.com/pikadv/simple-calculator", homepage: "", description: null, language: "JavaScript", fork: false, archived: false, pushed_at: "2024-10-11T00:00:00Z" },
-  { name: "basketball-scoreboard", full_name: "pikadv/basketball-scoreboard", html_url: "https://github.com/pikadv/basketball-scoreboard", homepage: "", description: null, language: "JavaScript", fork: false, archived: false, pushed_at: "2024-10-11T12:56:44Z" }
-];
+function loadPinnedRepos() {
+  fetch(PINNED_DATA_URL, { cache: "no-store" })
+    .then(function (response) {
+      if (!response.ok) throw new Error("Pinned data request failed: " + response.status);
+      return response.json();
+    })
+    .then(function (data) {
+      if (data && Array.isArray(data.pinned) && data.pinned.length) {
+        PINNED_REPO_NAMES = data.pinned.filter(function (name) { return typeof name === "string" && name; });
+        if (portfolioState.repos.length) renderRepos();
+      }
+    })
+    .catch(function () { /* pinned list stays empty until the data file loads */ });
+}
 
 function loadRepos() {
   if (!portfolioList) return;
@@ -147,7 +155,7 @@ function loadRepos() {
       if (cached) {
         processRepos(JSON.parse(cached));
       } else {
-        processRepos(FALLBACK_REPOS);
+        processRepos([]);
       }
     });
 }
@@ -321,6 +329,7 @@ navLinks.forEach(function (link) {
 });
 
 document.addEventListener("DOMContentLoaded", function () {
+  loadPinnedRepos();
   loadRepos();
   loadBlogPosts();
 });
