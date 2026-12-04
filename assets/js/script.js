@@ -187,7 +187,9 @@ var blogTimeoutId = null;
 
 function stripHtml(html) {
   var tmp = document.createElement("div");
-  tmp.innerHTML = html;
+  tmp.innerHTML = String(html)
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/<\/(p|h[1-6]|li|div|blockquote|section|article)>/gi, " </$1>");
   return tmp.textContent || tmp.innerText || "";
 }
 
@@ -211,7 +213,11 @@ function renderBlogPosts(entries) {
     var image = imgMatch ? imgMatch[1] : (entry["media$thumbnail"] ? entry["media$thumbnail"].url : "");
     var summarySource = (entry.summary && entry.summary.$t) || content || "";
     var summary = stripHtml(summarySource).replace(/\s+/g, " ").trim();
-    if (summary.length > 140) summary = summary.slice(0, 140).trim() + "...";
+    if (summary.length > 140) {
+      var cut = summary.slice(0, 140);
+      var lastSpace = cut.lastIndexOf(" ");
+      summary = (lastSpace > 60 ? cut.slice(0, lastSpace) : cut).trim() + "...";
+    }
     var li = document.createElement("li");
     li.className = "blog-post-item";
     var a = document.createElement("a");
@@ -285,6 +291,18 @@ function loadBlogPosts() {
   }, 10000);
   document.body.appendChild(script);
 }
+
+// FAQ - keep only one answer open at a time
+var faqItems = document.querySelectorAll(".faq-item");
+faqItems.forEach(function (item) {
+  item.addEventListener("toggle", function () {
+    if (item.open) {
+      faqItems.forEach(function (other) {
+        if (other !== item) other.open = false;
+      });
+    }
+  });
+});
 
 // Page navigation
 var navLinks = document.querySelectorAll("[data-nav-link]");
