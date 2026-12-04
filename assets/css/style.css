@@ -71,7 +71,8 @@ section:last-child{margin-bottom:6px}
 .about-text p:last-child{margin-bottom:0}
 .service-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .service-item{display:flex;gap:15px;padding:20px;background:var(--surface-soft);border:1px solid var(--line);border-radius:14px}
-.service-icon-box{flex-shrink:0;width:52px;height:52px;display:grid;place-items:center;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.service-icon-box{flex-shrink:0;width:52px;height:52px;display:grid;place-items:center;background:var(--accent-soft);border-radius:12px;border:1px solid var(--line)}
+.service-icon-box img{width:40px;height:40px;filter:brightness(0) saturate(100%) invert(42%) sepia(83%) saturate(2200%) hue-rotate(118deg) brightness(91%) contrast(101%)}
 .service-item-text{font-size:13.5px;color:var(--muted);margin-top:4px}
 .has-scrollbar{display:flex;gap:16px;overflow-x:auto;max-width:100%;padding-bottom:12px;scroll-snap-type:x mandatory}
 .has-scrollbar::-webkit-scrollbar{height:6px}
