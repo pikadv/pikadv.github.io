@@ -120,6 +120,7 @@ article{overflow-x:clip}
 .project-item--loading{grid-column:1/-1;text-align:center;padding:26px}
 .project-img{position:relative;border-radius:12px;overflow:hidden;background:var(--surface-soft);border:1px solid var(--line)}
 .project-img img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.project-img-fallback{width:100%;aspect-ratio:16/9;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-dark);font-size:46px;font-weight:600}
 .project-item-icon-box{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;color:#fff;background:rgba(10,150,104,.55);opacity:0;transition:.2s}
 .project-item a:hover .project-item-icon-box{opacity:1}
 .project-item a:hover{text-decoration:none}
