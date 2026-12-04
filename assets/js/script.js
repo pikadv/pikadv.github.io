@@ -9,33 +9,6 @@ if (sidebar && sidebarBtn) {
   });
 }
 
-// Highlights modal
-var modalContainer = document.querySelector("[data-modal-container]");
-var modalCloseBtn = document.querySelector("[data-modal-close-btn]");
-var overlay = document.querySelector("[data-overlay]");
-var modalImg = document.querySelector("[data-modal-img]");
-var modalTitle = document.querySelector("[data-modal-title]");
-var modalText = document.querySelector("[data-modal-text]");
-
-function toggleModal() {
-  if (modalContainer) modalContainer.classList.toggle("active");
-  if (overlay) overlay.classList.toggle("active");
-}
-
-document.querySelectorAll("[data-testimonials-item]").forEach(function (item) {
-  item.addEventListener("click", function () {
-    var avatar = item.querySelector("[data-testimonials-avatar]");
-    var title = item.querySelector("[data-testimonials-title]");
-    var text = item.querySelector("[data-testimonials-text]");
-    if (avatar && modalImg) { modalImg.src = avatar.src; modalImg.alt = avatar.alt; }
-    if (title && modalTitle) modalTitle.innerHTML = title.innerHTML;
-    if (text && modalText) modalText.innerHTML = text.innerHTML;
-    toggleModal();
-  });
-});
-if (modalCloseBtn) modalCloseBtn.addEventListener("click", toggleModal);
-if (overlay) overlay.addEventListener("click", toggleModal);
-
 // Portfolio - live GitHub repositories
 var portfolioList = document.querySelector("[data-projects-list]");
 var portfolioPrevBtn = document.querySelector("[data-project-prev]");
@@ -119,11 +92,20 @@ function processRepos(data) {
   renderRepos();
 }
 
+
+var FALLBACK_REPOS = [
+  { name: "pikadv.github.io", full_name: "pikadv/pikadv.github.io", html_url: "https://github.com/pikadv/pikadv.github.io", homepage: "https://pikadv.app", description: null, language: "HTML", fork: false, archived: false, pushed_at: "2026-09-17T13:15:12Z" },
+  { name: "leaderboard-react", full_name: "pikadv/leaderboard-react", html_url: "https://github.com/pikadv/leaderboard-react", homepage: "", description: null, language: "JavaScript", fork: false, archived: false, pushed_at: "2024-10-11T00:00:00Z" },
+  { name: "jakeelwood-webproject", full_name: "pikadv/jakeelwood-webproject", html_url: "https://github.com/pikadv/jakeelwood-webproject", homepage: "", description: "Project of Keven Powell's course.", language: "HTML", fork: false, archived: false, pushed_at: "2023-09-25T10:42:53Z" },
+  { name: "simple-calculator", full_name: "pikadv/simple-calculator", html_url: "https://github.com/pikadv/simple-calculator", homepage: "", description: null, language: "JavaScript", fork: false, archived: false, pushed_at: "2024-10-11T00:00:00Z" },
+  { name: "basketball-scoreboard", full_name: "pikadv/basketball-scoreboard", html_url: "https://github.com/pikadv/basketball-scoreboard", homepage: "", description: null, language: "JavaScript", fork: false, archived: false, pushed_at: "2024-10-11T12:56:44Z" }
+];
+
 function loadRepos() {
   if (!portfolioList) return;
   var cacheKey = "github_portfolio_repos";
   var cacheTimeKey = "github_portfolio_time";
-  var cacheDuration = 60 * 60 * 1000;
+  var cacheDuration = 6 * 60 * 60 * 1000;
   var cached = null;
   var cachedTime = null;
   try {
@@ -150,8 +132,7 @@ function loadRepos() {
       if (cached) {
         processRepos(JSON.parse(cached));
       } else {
-        var loading = document.querySelector("[data-project-loading]");
-        if (loading) loading.innerHTML = '<p class="project-category">GitHub repositories could not be loaded right now.</p>';
+        processRepos(FALLBACK_REPOS);
       }
     });
 }
