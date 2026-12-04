@@ -60,7 +60,7 @@ section:last-child{margin-bottom:6px}
 
 /* Main column + navbar */
 .main-content{flex:1;min-width:0}
-.navbar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px;margin-bottom:26px}
+.navbar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px;margin-bottom:26px;position:sticky;top:14px;z-index:40}
 .navbar-list{display:flex;flex-wrap:wrap;gap:6px}
 .navbar-link{padding:9px 20px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);transition:.2s}
 .navbar-link:hover{color:var(--accent-dark);background:var(--surface-soft)}
@@ -118,7 +118,8 @@ article{overflow-x:clip}
 .filter-item button.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .project-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .project-item--loading{grid-column:1/-1;text-align:center;padding:26px}
-.project-img{position:relative;border-radius:12px;overflow:hidden;background:var(--surface-soft);border:1px solid var(--line)}
+.project-img{position:relative;border-radius:12px;overflow:hidden;background:var(--surface-soft);animation:imgPulse 1.6s ease-in-out infinite;border:1px solid var(--line)}
+@keyframes imgPulse{0%,100%{background-color:var(--surface-soft)}50%{background-color:var(--accent-soft)}}
 .project-img img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .project-img-fallback{width:100%;aspect-ratio:16/9;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-dark);font-size:46px;font-weight:600}
 .project-item-icon-box{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;color:#fff;background:rgba(10,150,104,.55);opacity:0;transition:.2s}
@@ -146,7 +147,9 @@ article{overflow-x:clip}
 .blog-text{font-size:13.5px;color:var(--muted)}
 
 /* Contact */
-.mapbox figure{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.mapbox figure{border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative;background:var(--accent-soft)}
+.mapbox figure::before{content:"Loading map...";position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13.5px}
+.mapbox iframe{position:relative}
 .mapbox iframe{width:100%;height:300px;border:0;display:block}
 .form{display:grid;gap:15px}
 .input-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:15px}
