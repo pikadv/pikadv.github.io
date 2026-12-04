@@ -40,6 +40,7 @@ section:last-child{margin-bottom:6px}
 /* Sidebar */
 .sidebar{width:300px;flex-shrink:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 24px;position:sticky;top:28px}
 .sidebar-info{text-align:center}
+.site-logo{width:210px;max-width:85%;height:auto;margin:0 auto 18px}
 .avatar-box{width:110px;height:110px;margin:0 auto 14px;border-radius:28px;overflow:hidden;background:var(--accent-soft)}
 .avatar-box img{width:100%;height:100%;object-fit:cover}
 .name{font-size:22px;font-weight:600}
