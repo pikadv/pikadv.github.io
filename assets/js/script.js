@@ -41,9 +41,24 @@ function createRepoCard(repo) {
   iconBox.className = "project-item-icon-box";
   iconBox.innerHTML = '<ion-icon name="eye-outline"></ion-icon>';
   var image = document.createElement("img");
-  image.src = "https://opengraph.githubassets.com/1/" + repo.full_name;
+  var imageUrl = "https://opengraph.githubassets.com/1/" + repo.full_name;
   image.alt = repo.name + " repository preview";
   image.loading = "lazy";
+  var imageAttempts = 0;
+  image.addEventListener("error", function () {
+    imageAttempts += 1;
+    if (imageAttempts <= 3) {
+      window.setTimeout(function () {
+        image.src = imageUrl + "?retry=" + imageAttempts;
+      }, 900 * imageAttempts);
+    } else {
+      var fallback = document.createElement("div");
+      fallback.className = "project-img-fallback";
+      fallback.textContent = repo.name.charAt(0).toUpperCase();
+      figure.replaceChild(fallback, image);
+    }
+  });
+  image.src = imageUrl;
   figure.appendChild(iconBox);
   figure.appendChild(image);
   var title = document.createElement("h3");
