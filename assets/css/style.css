@@ -75,6 +75,8 @@ section:last-child{margin-bottom:6px}
 .service-icon-box img{width:40px;height:40px;filter:brightness(0) saturate(100%) invert(42%) sepia(83%) saturate(2200%) hue-rotate(118deg) brightness(91%) contrast(101%)}
 .service-item-text{font-size:13.5px;color:var(--muted);margin-top:4px}
 .has-scrollbar{display:flex;gap:16px;overflow-x:auto;max-width:100%;padding-bottom:12px;scroll-snap-type:x mandatory}
+section{min-width:0}
+article{overflow-x:clip}
 .has-scrollbar::-webkit-scrollbar{height:6px}
 .has-scrollbar::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
 .testimonials-item{min-width:250px;scroll-snap-align:start}
